@@ -1,0 +1,71 @@
+{
+    "text": {
+        "template": "text",
+        "name": "Text Block",
+        "icon": "📝",
+        "tabs": {
+            "content": "Content",
+            "settings": "Settings"
+        },
+        "fields": {
+            "title": {
+                "type": "text",
+                "label": "Text title",
+                "default": "",
+                "tab": "content"
+            },
+            "text1": {
+                "type": "wysiwyg",
+                "label": "Text left",
+                "default": "",
+                "tab": "content"
+            },
+            "text2": {
+                "type": "wysiwyg",
+                "label": "Text right",
+                "default": "",
+                "tab": "content"
+            },
+            "split": {
+                "type": "select",
+                "options": [
+                    {
+                        "value": "100-0",
+                        "label": "100-0"
+                    },
+                    {
+                        "value": "75-25",
+                        "label": "75-25"
+                    },
+                    {
+                        "value": "67-33",
+                        "label": "67-33"
+                    },
+                    {
+                        "value": "50-50",
+                        "label": "50-50"
+                    },
+                    {
+                        "value": "33-67",
+                        "label": "33-67"
+                    },
+                    {
+                        "value": "25-75",
+                        "label": "25-75"
+                    },
+                    {
+                        "value": "0-100",
+                        "label": "0-100"
+                    }
+                ],
+                "default": "50-50",
+                "tab": "settings"
+            },
+            "buttons": {
+                "type": "array",
+                "default": [],
+                "tab": "content"
+            }
+        }
+    }
+}

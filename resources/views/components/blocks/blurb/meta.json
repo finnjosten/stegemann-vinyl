@@ -1,0 +1,139 @@
+{
+    "blurb": {
+        "template": "blurb",
+        "name": "Blurb block",
+        "icon": "🧱",
+        "tabs": {
+            "content": "Content",
+            "settings": "Settings"
+        },
+        "fields": {
+            "text": {
+                "type": "wysiwyg",
+                "label": "Text",
+                "default": "",
+                "tab": "content"
+            },
+            "imageUrl": {
+                "type": "text",
+                "label": "Image url",
+                "default": "",
+                "tab": "content"
+            },
+            "imageAlt": {
+                "type": "text",
+                "label": "Image alt text",
+                "default": "",
+                "tab": "content"
+            },
+            "repeat": {
+                "type": "array",
+                "default": {
+                    "imageUrl": {
+                        "type": "text",
+                        "label": "Image url",
+                        "default": ""
+                    },
+                    "imageAlt": {
+                        "type": "text",
+                        "label": "Image alt text",
+                        "default": ""
+                    },
+                    "text": {
+                        "type": "wysiwyg",
+                        "label": "Text",
+                        "default": ""
+                    },
+                    "buttonText": {
+                        "type": "text",
+                        "label": "Button text",
+                        "default": ""
+                    },
+                    "buttonUrl": {
+                        "type": "text",
+                        "label": "Button url",
+                        "default": ""
+                    },
+                    "buttonStyle": {
+                        "type": "select",
+                        "label": "Button style",
+                        "options": [
+                            {
+                                "value": "primary",
+                                "label": "Primary"
+                            },
+                            {
+                                "value": "secondary",
+                                "label": "Secondary"
+                            }
+                        ],
+                        "default": "primary"
+                    },
+                    "buttonTarget": {
+                        "type": "select",
+                        "label": "Button target",
+                        "options": [
+                            {
+                                "value": "_self",
+                                "label": "Same tab"
+                            },
+                            {
+                                "value": "_blank",
+                                "label": "New tab"
+                            }
+                        ],
+                        "default": "_self"
+                    }
+                },
+                "tab": "content"
+            },
+            "columns": {
+                "type": "select",
+                "options": [
+                    {
+                        "value": "1",
+                        "label": "1"
+                    },
+                    {
+                        "value": "2",
+                        "label": "2"
+                    },
+                    {
+                        "value": "3",
+                        "label": "3"
+                    },
+                    {
+                        "value": "4",
+                        "label": "4"
+                    },
+                    {
+                        "value": "5",
+                        "label": "5"
+                    },
+                    {
+                        "value": "6",
+                        "label": "6"
+                    }
+                ],
+                "default": "4",
+                "tab": "settings"
+            },
+            "cardType": {
+                "type": "select",
+                "label": "Card type",
+                "options": [
+                    {
+                        "value": "type1",
+                        "label": "Type 1"
+                    },
+                    {
+                        "value": "type2",
+                        "label": "Type 2"
+                    }
+                ],
+                "default": "type1",
+                "tab": "settings"
+            }
+        }
+    }
+}

@@ -1,0 +1,32 @@
+{
+    "headerSubpage": {
+        "template": "header-subpage",
+        "name": "Header Subpage",
+        "icon": "📑",
+        "tabs": {
+            "content": "Content",
+            "settings": "Settings"
+        },
+        "fields": {
+            "text": {
+                "type": "wysiwyg",
+                "label": "Text",
+                "default": "",
+                "tab": "content"
+            },
+            "imageUrl": {
+                "type": "text",
+                "label": "Image",
+                "description": "URL or ID of the image, when using the ID make sure to prefix it with 'id:'",
+                "default": "",
+                "tab": "content"
+            },
+            "imageAlt": {
+                "type": "text",
+                "label": "Image alt text",
+                "default": "",
+                "tab": "content"
+            }
+        }
+    }
+}

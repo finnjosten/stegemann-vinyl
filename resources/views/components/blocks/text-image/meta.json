@@ -1,0 +1,88 @@
+{
+    "textImage": {
+        "template": "text-image",
+        "name": "Text with Image",
+        "icon": "🖼️",
+        "tabs": {
+            "content": "Content",
+            "settings": "Settings"
+        },
+        "fields": {
+            "text": {
+                "type": "wysiwyg",
+                "label": "Text",
+                "default": "",
+                "tab": "content"
+            },
+            "imageUrl": {
+                "type": "text",
+                "label": "Image",
+                "description": "URL or ID of the image, when using the ID make sure to prefix it with 'id:'",
+                "default": "",
+                "tab": "content"
+            },
+            "imageAlt": {
+                "type": "text",
+                "label": "Image alt text",
+                "default": "",
+                "tab": "content"
+            },
+            "buttons": {
+                "type": "array",
+                "default": [],
+                "tab": "content"
+            },
+            "split": {
+                "type": "select",
+                "options": [
+                    {
+                        "value": "100-0",
+                        "label": "100-0"
+                    },
+                    {
+                        "value": "75-25",
+                        "label": "75-25"
+                    },
+                    {
+                        "value": "67-33",
+                        "label": "67-33"
+                    },
+                    {
+                        "value": "50-50",
+                        "label": "50-50"
+                    },
+                    {
+                        "value": "33-67",
+                        "label": "33-67"
+                    },
+                    {
+                        "value": "25-75",
+                        "label": "25-75"
+                    },
+                    {
+                        "value": "0-100",
+                        "label": "0-100"
+                    }
+                ],
+                "default": "50-50",
+                "tab": "settings"
+            },
+            "mediaAlign": {
+                "type": "select",
+                "label": "Media alignment",
+                "options": [
+                    {
+                        "value": "left",
+                        "label": "Left"
+                    },
+                    {
+                        "value": "right",
+                        "label": "Right"
+                    }
+                ],
+                "default": "left",
+                "tab": "settings"
+            }
+        }
+    }
+}
