@@ -115,8 +115,6 @@ function initFormSubmit() {
             menuItems.push(processMenuItem(item));
         });
 
-        console.log(menuItems);
-
         // Add menu items to form data
         const itemsInput = document.createElement('input');
         itemsInput.type = 'hidden';
@@ -130,7 +128,7 @@ function initFormSubmit() {
 
 function processMenuItem(element) {
     const item = {};
-    const inputs = element.querySelectorAll('input, select');
+    const inputs = element.querySelectorAll(':scope > .js-menu-item-content *:is(input, select)');
     inputs.forEach(input => {
         const name = input.name.match(/\[([^\]]+)\]$/)[1];
         if (input.type === 'checkbox') {
@@ -140,7 +138,7 @@ function processMenuItem(element) {
         }
     });
 
-    const children = element.querySelector('.js-menu-item-children').children;
+    const children = element.querySelector(':scope > .js-menu-item-children').children;
     if (children.length) {
         item.children = Array.from(children).map(child => processMenuItem(child));
     }

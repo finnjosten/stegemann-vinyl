@@ -30,6 +30,7 @@ if(env('SETTING_MAINTENANCE')) {
 
 // Normal mode
 Route::redirect('/redirect/home', '/', 301)->name('redirect.home');
+Route::redirect('/redirect/account', '/' . vlxGetAccountUrl(), 301)->name('redirect.account');
 
 // Contact pages
 Route::view('/contact', 'pages.contact')->name('pages.contact');

@@ -11,11 +11,13 @@
     let menuItems = {!! json_encode($menu->items ?? []) !!};
 </script>
 
-<link rel="stylesheet" href="/css/menu-builder.css?{{ time() }}">
-<script src="/js/menu-builder.js?{{ time() }}"></script>
-
-{{-- <link rel="stylesheet" href="/css/menu-builder.min.css?{{ time() }}">
-<script src="/js/menu-builder.min.js?{{ time() }}"></script> --}}
+@if (env('APP_ENV') == 'local' || env('APP_ENV') == 'development')
+    <link rel="stylesheet" href="/css/menu-builder.css?{{ time() }}">
+    <script src="/js/menu-builder.js?{{ time() }}"></script>
+@else
+    <link rel="stylesheet" href="/css/menu-builder.min.css?{{ time() }}">
+    <script src="/js/menu-builder.min.js?{{ time() }}"></script>
+@endif
 
 @endsection
 

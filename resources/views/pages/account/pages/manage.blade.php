@@ -7,14 +7,16 @@
 
 <title>Edit page || {{ env('APP_NAME') }}</title>
 
-<link rel="stylesheet" href="/css/block-editor.css?{{ time() }}">
-<script src="/js/block-editor.js?{{ time() }}"></script>
-
-{{-- <link rel="stylesheet" href="/css/block-editor.min.css?{{ time() }}">
-<script src="/js/block-editor.min.js?{{ time() }}"></script> --}}
-
 <link rel="stylesheet" href="/js/wysiwyg/ui/trumbowyg.min.css">
 <script src="/js/wysiwyg/trumbowyg.min.js" defer></script>
+
+@if (env('APP_ENV') == 'local' || env('APP_ENV') == 'development')
+    <link rel="stylesheet" href="/css/block-editor.css?{{ time() }}">
+    <script src="/js/block-editor.js?{{ time() }}"></script>
+@else 
+    <link rel="stylesheet" href="/css/block-editor.min.css?{{ time() }}">
+    <script src="/js/block-editor.min.js?{{ time() }}"></script>
+@endif
 
 @php
     $jsonBlockTypes = json_encode(vlxGetBlockTypes(), JSON_PRETTY_PRINT);

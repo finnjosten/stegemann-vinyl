@@ -6,11 +6,22 @@
         <x-forms.input label="Email" name="email" type="email" value="{{ $user->email }}" attrs="required" />
     </div>
 
-    <div class="vlx-form__box vlx-form__box--hor">
-        <x-forms.password label="Current password" name="cur_password" />
-        <x-forms.password label="New password" name="new_password" />
+    <div class="vlx-form__box">
+        <button type="submit" name="update" class="btn btn--success btn--small">
+            <x-icon icon="floppy-disk" size="small" />
+            Update
+        </button>
     </div>
 
+
+
+    <div class="vlx-form__box wst--medium">
+        <x-forms.password label="Current password" name="cur_password" />
+    </div>
+    <div class="vlx-form__box vlx-form__box--hor">
+        <x-forms.password label="New password" name="password" />
+        <x-forms.password label="Confirm password" name="password_confirmation" />
+    </div>
 
     <div class="vlx-form__box">
         <button type="submit" name="update" class="btn btn--success btn--small">
