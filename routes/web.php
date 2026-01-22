@@ -30,7 +30,6 @@ if(env('SETTING_MAINTENANCE')) {
 
 // Normal mode
 Route::redirect('/redirect/home', '/', 301)->name('redirect.home');
-Route::redirect('/redirect/account', '/' . vlxGetAccountUrl(), 301)->name('redirect.account');
 
 // Contact pages
 Route::view('/contact', 'pages.contact')->name('pages.contact');
@@ -41,6 +40,9 @@ Route::post('/contact', [ContactController::class, 'store'])->name('pages.contac
 include __DIR__.'/auth.php';
 include __DIR__.'/account.php';
 include __DIR__.'/api.php';
+
+Route::view('/products', 'pages.products.index')->name('products.index');
+Route::view('/products/{product:id}', 'pages.products.detail')->name('products.detail');
 
 // Dynamic pages route - catches any route that hasn't been matched by previous routes
 Route::get('/{slug?}', [App\Http\Controllers\PageController::class, 'show'])

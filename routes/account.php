@@ -11,6 +11,11 @@ use App\Http\Controllers\VerifyController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\MenuController;
+use App\Http\Controllers\ProductController;
+use App\Http\Controllers\OrderController;
+
+Route::get('/redirect/account',     fn() => redirect()->route('dashboard.main'));
+Route::get('/redirect/profile',     fn() => redirect()->route('dashboard.profile'));
 
 Route::get('/email/verify/{id}/{hash}', [VerifyController::class, 'verify'])->middleware('signed')->name('verification.verify');
 
@@ -51,33 +56,32 @@ Route::group(['middleware' => 'auth'], function () {
 
 
         // Users
-        Route::get( '/users',               [UserController::class, 'index']    )->name('dashboard.user');
+        Route::get( '/users',               [UserController::class, 'index']    )->name('dashboard.users');
 
         // Users form endpoints
-        Route::get( '/users/create',        [UserController::class, 'create']   )->name('dashboard.user.create');   //FE
-        Route::post('/users/create',        [UserController::class, 'store']    )->name('dashboard.user.store');    //BE
+        Route::get( '/users/create',        [UserController::class, 'create']   )->name('dashboard.users.create');   //FE
+        Route::post('/users/create',        [UserController::class, 'store']    )->name('dashboard.users.store');    //BE
 
-        Route::get( '/users/update/{user}', [UserController::class, 'edit']     )->name('dashboard.user.edit');     //FE
-        Route::post('/users/update/{user}', [UserController::class, 'update']   )->name('dashboard.user.update');   //BE
+        Route::get( '/users/update/{user}', [UserController::class, 'edit']     )->name('dashboard.users.edit');     //FE
+        Route::post('/users/update/{user}', [UserController::class, 'update']   )->name('dashboard.users.update');   //BE
 
-        Route::get( '/users/delete/{user}', [UserController::class, 'trash']    )->name('dashboard.user.trash');    //FE
-        Route::post('/users/delete/{user}', [UserController::class, 'destroy']  )->name('dashboard.user.delete');   //BE
+        Route::get( '/users/delete/{user}', [UserController::class, 'trash']    )->name('dashboard.users.trash');    //FE
+        Route::post('/users/delete/{user}', [UserController::class, 'destroy']  )->name('dashboard.users.delete');   //BE
 
 
 
         // Roles
-        Route::get( '/roles',               [RoleController::class, 'index']    )->name('dashboard.role');
+        Route::get( '/roles',               [RoleController::class, 'index']    )->name('dashboard.roles');
 
         // Roles form endpoints
-        Route::get( '/roles/create',        [RoleController::class, 'create']   )->name('dashboard.role.create');   //FE
-        Route::post('/roles/create',        [RoleController::class, 'store']    )->name('dashboard.role.store');    //BE
+        Route::get( '/roles/create',        [RoleController::class, 'create']   )->name('dashboard.roles.create');   //FE
+        Route::post('/roles/create',        [RoleController::class, 'store']    )->name('dashboard.roles.store');    //BE
 
-        Route::get( '/roles/update/{role}', [RoleController::class, 'edit']     )->name('dashboard.role.edit');     //FE
-        Route::post('/roles/update/{role}', [RoleController::class, 'update']   )->name('dashboard.role.update');   //BE
+        Route::get( '/roles/update/{role}', [RoleController::class, 'edit']     )->name('dashboard.roles.edit');     //FE
+        Route::post('/roles/update/{role}', [RoleController::class, 'update']   )->name('dashboard.roles.update');   //BE
 
-        Route::get( '/roles/delete/{role}', [RoleController::class, 'trash']    )->name('dashboard.role.trash');    //FE
-        Route::post('/roles/delete/{role}', [RoleController::class, 'destroy']  )->name('dashboard.role.delete');   //BE
-
+        Route::get( '/roles/delete/{role}', [RoleController::class, 'trash']    )->name('dashboard.roles.trash');    //FE
+        Route::post('/roles/delete/{role}', [RoleController::class, 'destroy']  )->name('dashboard.roles.delete');   //BE
 
 
         // Roles
@@ -122,6 +126,36 @@ Route::group(['middleware' => 'auth'], function () {
 
         Route::get( '/menus/delete/{id}',   [MenuController::class, 'trash']    )->name('dashboard.menus.trash');   //FE
         Route::post('/menus/delete/{id}',   [MenuController::class, 'destroy']  )->name('dashboard.menus.delete');  //BE
+
+
+
+        // Products
+        Route::get( '/products',                [ProductController::class, 'index']     )->name('dashboard.products');
+
+        // Products form endpoints
+        Route::get( '/products/create',         [ProductController::class, 'create']    )->name('dashboard.products.create');  //FE
+        Route::post('/products/create',         [ProductController::class, 'store']     )->name('dashboard.products.store');   //BE
+
+        Route::get( '/products/update/{id}',    [ProductController::class, 'edit']      )->name('dashboard.products.edit');    //FE
+        Route::post('/products/update/{id}',    [ProductController::class, 'update']    )->name('dashboard.products.update');  //BE
+
+        Route::get( '/products/delete/{id}',    [ProductController::class, 'trash']     )->name('dashboard.products.trash');   //FE
+        Route::post('/products/delete/{id}',    [ProductController::class, 'destroy']   )->name('dashboard.products.delete');  //BE
+
+
+
+        // Orders
+        Route::get( '/orders',                  [OrderController::class, 'index']   )->name('dashboard.orders');
+
+        // Orders form endpoints
+        Route::get( '/orders/create',           [OrderController::class, 'create']  )->name('dashboard.orders.create');  //FE
+        Route::post('/orders/create',           [OrderController::class, 'store']   )->name('dashboard.orders.store');   //BE
+
+        Route::get( '/orders/update/{id}',      [OrderController::class, 'edit']    )->name('dashboard.orders.edit');    //FE
+        Route::post('/orders/update/{id}',      [OrderController::class, 'update']  )->name('dashboard.orders.update');  //BE
+
+        Route::get( '/orders/delete/{id}',      [OrderController::class, 'trash']   )->name('dashboard.orders.trash');   //FE
+        Route::post('/orders/delete/{id}',      [OrderController::class, 'destroy'] )->name('dashboard.orders.delete');  //BE
 
 
         // Contact

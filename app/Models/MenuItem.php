@@ -4,10 +4,14 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+
 use App\Models\User;
 
 class MenuItem extends Model
 {
+    use HasFactory;
+    
     protected $fillable = [
         'menu_id',
         'parent_id',
@@ -62,11 +66,15 @@ class MenuItem extends Model
         if (!$this->url) {
             $url = $this->page->slug;
         } else if (!str_starts_with($this->url, 'http')) {
-            if (str_starts_with($this->url, '/')) {
-                $url = substr($this->url, 1);
+            $url = $this->url;
+
+            if (str_starts_with($url, '/')) {
+                $url = substr($url, 1);
             }
+
             $host = config('app.url');
             $url = $host . '/' . $url;
+
         } else {
             $url = $this->url;
         }

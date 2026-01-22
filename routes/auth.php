@@ -6,6 +6,11 @@ use Illuminate\Http\Request;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ResetController;
 
+// Setup redirects to login and register
+Route::get('/redirect/auth',        fn() => redirect()->route('login') );
+Route::get('/redirect/register',    fn() => redirect()->route('register') );
+Route::get('/redirect/login',       fn() => redirect()->route('login') );
+
 // Authentication stuff (should not be turned off with normal maintenance mode)
 Route::group(['middleware' => 'guest'], function () {
 
@@ -14,10 +19,6 @@ Route::group(['middleware' => 'guest'], function () {
 
     Route::get('/reset-password/{token}', [ResetController::class, 'reset'])->name('password.reset');
     Route::post('/reset-password', [ResetController::class, 'resetPost'])->name('password.reset.post');
-
-    // Setup redirects to login and register
-    Route::get('/register', fn() => redirect()->route('register') );
-    Route::get('/login', fn() => redirect()->route('login') );
 
     // Add a prefix
     Route::group(['prefix' => vlxGetAuthUrl()], function() {

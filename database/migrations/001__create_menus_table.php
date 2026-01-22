@@ -16,6 +16,7 @@ return new class extends Migration
             $table->string('name');
             $table->string('location')->unique(); // e.g., 'main', 'footer', etc.
             $table->text('description')->nullable();
+            $table->boolean('locked')->default(false);
             $table->timestamps();
         });
     }

@@ -175,7 +175,23 @@
     if (! function_exists('vlxCastToArray')) {
         function vlxCastToArray($object) {
             if (is_object($object)) {
-                $object = (array) $object;
+                if (method_exists($object, 'toArray')) { // Sometimes sets have toArray methods use those if we can
+                    $object = $object->toArray();
+                } elseif (property_exists($object, 'items')) { // Check if it has an items property (like collections)
+                    $object = (array) $object->items;
+                } else { // Manually convert object to array
+                    $object = (array) $object;
+
+                    // Clean up private property names
+                    $cleanArray = [];
+                    foreach ($object as $key => $value) {
+                        $cleanKey = preg_replace('/^\x00.+?\x00/', '', $key);
+                        $cleanArray[$cleanKey] = $value;
+                    }
+
+                    $object = $cleanArray;
+                }
+
                 return array_map(__FUNCTION__, $object);
             } else {
                 return $object;

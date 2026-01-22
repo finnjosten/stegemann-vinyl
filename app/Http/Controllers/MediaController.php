@@ -154,8 +154,18 @@ class MediaController extends Controller {
             return redirect()->route('dashboard.media')->with('error', 'Media not found');
         }
 
+        $data = $request->only('file_name');
+
+        $validation = $this->validate($data, [
+            "file_name" => ['nullable', 'string', 'max:255'],
+        ]);
+
+        if ($validation['success'] == false) return $validation['redirect'];
+
         // update/replace portion
-        $media = null;
+        $media->update([
+            'file_name' => $data['file_name'] ?? $media->file_name,
+        ]);
 
         if (API_RESPONSE) {
             return response()->json([

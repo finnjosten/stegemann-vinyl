@@ -3,10 +3,17 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class Menu extends Model
 {
-    protected $fillable = ['name', 'location', 'description'];
+    use HasFactory;
+
+    protected $fillable = ['name', 'location', 'description', 'locked'];
+
+    public function editable() {
+        return !$this->locked;
+    }
 
     public function items() {
         return $this->hasMany(MenuItem::class)
