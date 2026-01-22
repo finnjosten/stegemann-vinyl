@@ -10,7 +10,7 @@
 
 
 /** Header > Subpage **/
-.vlx-header.vlx-header--subpage { min-height: calc(60vh - var(--navbar-height)); display: flex; align-items: center; justify-content: center; flex-direction: column; background-color: var(--bg-clr); }
+.vlx-header.vlx-header--subpage { min-height: calc(40vh - var(--navbar-height)); display: flex; align-items: center; justify-content: center; flex-direction: column; background-color: var(--bg-clr); }
 .vlx-header.vlx-header--subpage *:is(h1,h2,h3) { --lh: 1.25; text-align: center; color: var(--accent); }
 
 
@@ -46,6 +46,8 @@
 .vlx-block--text-image .vlx-image { width: 100%; height: 100%; max-height: 500px; }
 .vlx-block--text-image .vlx-image__img { width: 100%; height: 100%; max-height: 500px; border-radius: 16px; object-fit: cover; object-position: center; }
 
+.vlx-detail--product .vlx-block--text-image .vlx-image__img { object-fit: contain; }
+
 @media (min-width:1200px) {
     .vlx-block--text-image :is(h2,p) { max-width: unset; }
 }
@@ -56,6 +58,25 @@
 .vlx-block--table .vlx-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; transition: opacity .3s; }
 .vlx-block--table .vlx-row :is(input,select) { background: var(--bg-clr-dark); padding: 4px; border-radius: var(--border-radius-small); border: unset; outline: unset; --ff: var(--font-code); }
 .vlx-block--table .vlx-row.--loading { opacity: .5; }
+
+
+/** Blocks > Products **/
+.vlx-block--products { --gc: 1; }
+.vlx-block--products .d-grid { display: grid; grid-template-columns: repeat(var(--gc), minmax(0, 1fr)); gap: 16px; }
+.vlx-block--products .vlx-block__header { display: flex; justify-content: space-between; align-items: center; }
+.vlx-block--products .vlx-block__header :is(.vlx-form__box, .btn-group) { margin: unset !important; }
+.vlx-block--products .vlx-block__header .btn.btn--small { min-width: 260px !important; }
+
+/** Blocks > Products > @media **/
+@media (min-width: 768px) {
+    .vlx-block--products { --gc: 2; }
+}
+@media (min-width: 992px) {
+    .vlx-block--products { --gc: 3; }
+}
+@media (min-width: 1200px) {
+    .vlx-block--products { --gc: 4; }
+}
 
 
 /** Blocks > Errors **/
@@ -117,6 +138,22 @@
 .vlx-block--dash-menus .vlx-block__header :is(.vlx-form__box, .btn-group) { margin: unset !important; }
 .vlx-block--dash-menus .vlx-block__header .btn.btn--small { min-width: 260px !important; }
 
+
+/** Blocks > Dash > Productes **/
+.vlx-block--dash-products { --gc: 1; }
+.vlx-block--dash-products .d-grid { display: grid; grid-template-columns: repeat(var(--gc), minmax(0, 1fr)); gap: 16px; }
+.vlx-block--dash-products .vlx-block__header { display: flex; justify-content: space-between; align-items: center; }
+.vlx-block--dash-products .vlx-block__header :is(.vlx-form__box, .btn-group) { margin: unset !important; }
+.vlx-block--dash-products .vlx-block__header .btn.btn--small { min-width: 260px !important; }
+
+
+/** Blocks > Dash > Orders **/
+.vlx-block--dash-orders { --gc: 1; }
+.vlx-block--dash-orders .d-grid { display: grid; grid-template-columns: repeat(var(--gc), minmax(0, 1fr)); gap: 16px; }
+.vlx-block--dash-orders .vlx-block__header { display: flex; justify-content: space-between; align-items: center; }
+.vlx-block--dash-orders .vlx-block__header :is(.vlx-form__box, .btn-group) { margin: unset !important; }
+.vlx-block--dash-orders .vlx-block__header .btn.btn--small { min-width: 260px !important; }
+
 /** Blocks > Dash > Contact **/
 .vlx-block--dash-contact { --gc: 1; }
 .vlx-block--dash-contact .d-grid { display: grid; grid-template-columns: repeat(var(--gc), minmax(0, 1fr)); gap: 16px; }
@@ -129,6 +166,8 @@
     .vlx-block--dash-media { --gc: 2; }
     .vlx-block--dash-pages { --gc: 2; }
     .vlx-block--dash-menus { --gc: 2; }
+    .vlx-block--dash-products { --gc: 2; }
+    .vlx-block--dash-orders { --gc: 2; }
     .vlx-block--dash-contact { --gc: 2; }
 }
 @media (min-width: 992px) {
@@ -137,6 +176,8 @@
     .vlx-block--dash-media { --gc: 3; }
     .vlx-block--dash-pages { --gc: 3; }
     .vlx-block--dash-menus { --gc: 3; }
+    .vlx-block--dash-products { --gc: 3; }
+    .vlx-block--dash-orders { --gc: 3; }
     .vlx-block--dash-contact { --gc: 3; }
 }
 @media (min-width: 1200px) {
@@ -145,5 +186,7 @@
     .vlx-block--dash-media { --gc: 4; }
     .vlx-block--dash-pages { --gc: 4; }
     .vlx-block--dash-menus { --gc: 4; }
+    .vlx-block--dash-products { --gc: 4; }
+    .vlx-block--dash-orders { --gc: 4; }
     .vlx-block--dash-contact { --gc: 4; }
 }
