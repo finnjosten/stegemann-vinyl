@@ -9,7 +9,7 @@
 
     </div>
     <div class="vlx-card__footer">
-        <a href="{{ route('dashboard.role.edit', $role->id) }}" class="btn btn--primary btn--small">
+        <a href="{{ route('dashboard.roles.edit', $role->id) }}" class="btn btn--primary btn--small">
             <x-icon icon="pen-to-square" size="small" />
             Edit
         </a>

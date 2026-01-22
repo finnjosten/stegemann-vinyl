@@ -47,7 +47,7 @@
 
                 <div class="inner d-grid js-search-items">
                     @foreach ($menus as $menu)
-                        <x-cards.menus :menu="$menu" />
+                        <x-cards.menu :menu="$menu" />
                     @endforeach
                 </div>
 

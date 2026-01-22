@@ -38,7 +38,7 @@
                         </div>
                     </div>
                     <div class="btn-group btn-group--right">
-                        <a href="{{ route('dashboard.user.create') }}" class="btn btn--primary btn--small">
+                        <a href="{{ route('dashboard.users.create') }}" class="btn btn--primary btn--small">
                             <x-icon icon="plus" size="small" />
                             Add user
                         </a>
@@ -47,7 +47,7 @@
 
                 <div class="inner d-grid js-search-items">
                     @foreach ($users as $user)
-                        <x-cards.users :user="$user" />
+                        <x-cards.user :user="$user" />
                     @endforeach
                 </div>
 

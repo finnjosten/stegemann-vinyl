@@ -17,7 +17,7 @@
 @endphp
 
 <main class="dash roles">
-    @include('components.account.sidebar', ['page' => 'role'])
+    @include('components.account.sidebar', ['page' => 'roles'])
 
     <section class="vlx-block vlx-block--dash-roles wst--large wsb--medium bg--normal">
         <div class="container">
@@ -38,7 +38,7 @@
                         </div>
                     </div>
                     <div class="btn-group btn-group--right">
-                        <a href="{{ route('dashboard.role.create') }}" class="btn btn--primary btn--small">
+                        <a href="{{ route('dashboard.roles.create') }}" class="btn btn--primary btn--small">
                             <x-icon icon="plus" size="small" />
                             Add role
                         </a>

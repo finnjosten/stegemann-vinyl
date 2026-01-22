@@ -47,7 +47,7 @@
 
                 <div class="inner d-grid js-search-items">
                     @foreach ($pages as $page)
-                        <x-cards.pages :page="$page" />
+                        <x-cards.page :page="$page" />
                     @endforeach
                 </div>
 

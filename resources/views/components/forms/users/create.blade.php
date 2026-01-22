@@ -1,4 +1,4 @@
-<form method="POST" class="vlx-form" action="{{ route('dashboard.user.store') }}">
+<form method="POST" class="vlx-form" action="{{ route('dashboard.users.store') }}">
     @csrf
     @php
         use App\Models\Role;

@@ -1,4 +1,4 @@
-<div class="vlx-card vlx-card--menus js-search-item">
+<div class="vlx-card vlx-card--menus js-search-item {{ $menu->editable() ? '' : '--disabled' }}">
     <div class="vlx-card__header">
         <h3 class="js-searchable">{{ $menu->name }}</h3>
     </div>
@@ -9,10 +9,12 @@
         <p><strong>Last updated:</strong> {{ $menu->updated_at->format('d-m-Y') }}</p>
 
     </div>
-    <div class="vlx-card__footer">
-        <a href="{{ route('dashboard.menus.edit', $menu->id) }}" class="btn btn--primary btn--small">
-            <x-icon icon="pen-to-square" size="small" />
-            Edit
-        </a>
-    </div>
+    @if ($menu->editable())
+        <div class="vlx-card__footer">
+            <a href="{{ route('dashboard.menus.edit', $menu->id) }}" class="btn btn--primary btn--small">
+                <x-icon icon="pen-to-square" size="small" />
+                Edit
+            </a>
+        </div>
+    @endif
 </div>

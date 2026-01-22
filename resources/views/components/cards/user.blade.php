@@ -11,7 +11,7 @@
 
     </div>
     <div class="vlx-card__footer">
-        <a href="{{ route('dashboard.user.edit', $user->id) }}" class="btn btn--primary btn--small">
+        <a href="{{ route('dashboard.users.edit', $user->id) }}" class="btn btn--primary btn--small">
             <x-icon icon="pen-to-square" size="small" />
             Edit
         </a>

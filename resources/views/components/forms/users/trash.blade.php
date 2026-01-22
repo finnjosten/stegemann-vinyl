@@ -1,4 +1,4 @@
-<form method="POST" class="vlx-form" action="{{ route('dashboard.user.delete', $user->id) }}">
+<form method="POST" class="vlx-form" action="{{ route('dashboard.users.delete', $user->id) }}">
     @csrf
 
     <div class="vlx-form__box vlx-form__box--hor">

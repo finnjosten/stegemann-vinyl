@@ -1,4 +1,4 @@
-<form method="POST" class="vlx-form" action="{{ route('dashboard.role.update', $role->id) }}">
+<form method="POST" class="vlx-form" action="{{ route('dashboard.roles.update', $role->id) }}">
     @csrf
 
     <div class="vlx-form__box vlx-form__box--hor">
