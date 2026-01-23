@@ -5,6 +5,11 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\DB;
+
+use App\Models\User;
+use App\Models\Product;
+use App\Models\OrderStatus;
 
 class Order extends Model
 {
@@ -16,6 +21,7 @@ class Order extends Model
      * @var array<int, string>
      */
     protected $fillable = [
+        'email',
         'user_id',
         'status_id',
         'price',
@@ -30,11 +36,15 @@ class Order extends Model
         'price' => 'float',
     ];
 
-    public function getUser() {
-        return $this->belongsTo(User::class);
+    public function products() {
+        return $this->belongsToMany(Product::class, 'order_product')->withPivot('product_quantity');
     }
 
-    public function getProducts() {
-        return $this->hasMany(Product::class);
+    public function status() {
+        return $this->belongsTo(OrderStatus::class, 'status_id');
+    }
+
+    public function user() {
+        return $this->belongsTo(User::class);
     }
 }

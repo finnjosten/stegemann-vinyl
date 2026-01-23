@@ -12,10 +12,6 @@
 <!-- Page content -->
 @section('content')
 
-@php
-    $orders = App\Models\Order::all();
-@endphp
-
 <main class="dash orders">
     @include('components.account.sidebar', ['page' => 'order'])
 
@@ -37,12 +33,14 @@
                             </div>
                         </div>
                     </div>
-                    <div class="btn-group btn-group--right">
-                        <a href="{{ route('dashboard.orders.create') }}" class="btn btn--primary btn--small">
-                            <x-icon icon="plus" size="small" />
-                            Add order
-                        </a>
-                    </div>
+                    @if (vlxCheckPermission('orders.create'))
+                        <div class="btn-group btn-group--right">
+                            <a href="{{ route('dashboard.orders.create') }}" class="btn btn--primary btn--small">
+                                <x-icon icon="plus" size="small" />
+                                Add order
+                            </a>
+                        </div>
+                    @endif
                 </div>
 
                 <div class="inner d-grid js-search-items">

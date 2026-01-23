@@ -15,7 +15,8 @@ return new class extends Migration
             $table->id();
 
             $table->float('price');
-            $table->unsignedBigInteger('user_id');
+            $table->string('email');
+            $table->unsignedBigInteger('user_id')->nullable();
             $table->foreign('user_id')->references('id')->on('users');
             $table->unsignedBigInteger('status_id');
             $table->foreign('status_id')->references('id')->on('order_statuses');
