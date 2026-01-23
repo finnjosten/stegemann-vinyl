@@ -49,6 +49,14 @@
             // Content
             "text" => "<h2>" . htmlspecialchars($product->name) . "</h2><h3>€" . htmlspecialchars(number_format($product->price, 2)) . "</h3>",
             "imageUrl" => "id:" . $product->media_id, 
+            'buttons' => [
+                (object) [
+                    'title' => 'Voeg toe aan winkelmand',
+                    'url' => route('pages.cart') . "?id=" . $product->id,
+                    'style' => 'primary',
+                    'target' => null,
+                ],
+            ],
         ],
     ];
 
