@@ -6,6 +6,7 @@ use App\Models\User;
 use App\Models\Role;
 use App\Models\Menu;
 use App\Models\MenuItem;
+use App\Models\OrderStatus;
 // use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
@@ -47,6 +48,7 @@ class DatabaseSeeder extends Seeder
                 'auth.*',
                 'menu.user',
             ],
+            'default' => true,
         ]);
 
 
@@ -254,6 +256,18 @@ class DatabaseSeeder extends Seeder
             ],
         ]);
 
+
+
+        /** 
+         * Order statuses
+         */
+
+        OrderStatus::factory()->createMany([
+            ['name' => 'Pending'],
+            ['name' => 'Processing'],
+            ['name' => 'Completed'],
+            ['name' => 'Cancelled'],
+        ]);
 
 
         $users = unserialize(env('USER_DATA', 'a:0:{}'));
