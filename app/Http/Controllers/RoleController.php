@@ -28,7 +28,7 @@ class RoleController extends Controller {
                 'data' => $roles
             ]);
         }
-        return view('pages.account.role.index', compact('roles'));
+        return view('pages.account.roles.index', compact('roles'));
     }
 
     public function show($id) {
@@ -46,7 +46,7 @@ class RoleController extends Controller {
                     'message' => 'Role not found'
                 ], 404);
             }
-            return redirect()->route('dashboard.role')->with('error', 'Role not found');
+            return redirect()->route('dashboard.roles')->with('error', 'Role not found');
         }
 
         if (API_RESPONSE) {
@@ -55,7 +55,7 @@ class RoleController extends Controller {
                 'data' => $role
             ]);
         }
-        return view('pages.account.role.manage', ['mode' => 'view', 'role' => $role]);
+        return view('pages.account.roles.manage', ['mode' => 'view', 'role' => $role]);
     }
 
 
@@ -68,7 +68,7 @@ class RoleController extends Controller {
         // Check if the user has permission to get the page to create roles
         $this->checkSinglePermission('roles.create');
 
-        return view('pages.account.role.manage', ['mode' => 'add']);
+        return view('pages.account.roles.manage', ['mode' => 'add']);
     }
 
     public function store(Request $request) {
@@ -99,7 +99,7 @@ class RoleController extends Controller {
                     "code" => "invalid_permissions_format",
                 ], 422);
             }
-            return redirect()->route('dashboard.role')->with('error', 'Invalid permissions format')->withInput();
+            return redirect()->route('dashboard.roles')->with('error', 'Invalid permissions format')->withInput();
         }
 
         // Create the role
@@ -116,7 +116,7 @@ class RoleController extends Controller {
                 'data' => $role
             ]);
         }
-        return redirect()->route('dashboard.role')->with('success', 'Role has been created');
+        return redirect()->route('dashboard.roles')->with('success', 'Role has been created');
 
     }
 
@@ -133,14 +133,14 @@ class RoleController extends Controller {
         $role = Role::find($id);
 
         if (!$role) {
-            return redirect()->route('dashboard.role')->with('error', 'Role not found');
+            return redirect()->route('dashboard.roles')->with('error', 'Role not found');
         }
 
         if ($role->id == Auth::user()->role->id) {
             session()->flash('warning', 'You are editing your own role. Please be carefull.');
         }
 
-        return view('pages.account.role.manage', ['mode' => 'edit', 'role' => $role]);
+        return view('pages.account.roles.manage', ['mode' => 'edit', 'role' => $role]);
     }
 
     public function update(Request $request, $id) {
@@ -157,7 +157,7 @@ class RoleController extends Controller {
                     'message' => 'Role not found'
                 ], 404);
             }
-            return redirect()->route('dashboard.role')->with('error', 'Role not found');
+            return redirect()->route('dashboard.roles')->with('error', 'Role not found');
         }
 
         $data = $request->only('name', 'slug', 'permissions');
@@ -183,7 +183,7 @@ class RoleController extends Controller {
                     "code" => "invalid_permissions_format",
                 ], 422);
             }
-            return redirect()->route('dashboard.role')->with('error', 'Invalid permissions format')->withInput();
+            return redirect()->route('dashboard.roles')->with('error', 'Invalid permissions format')->withInput();
         }
 
         $role->update([
@@ -199,7 +199,7 @@ class RoleController extends Controller {
                 'data' => $role
             ]);
         }
-        return redirect()->route('dashboard.role')->with('success', 'Role has been updated');
+        return redirect()->route('dashboard.roles')->with('success', 'Role has been updated');
     }
 
 
@@ -215,14 +215,14 @@ class RoleController extends Controller {
         $role = Role::find($id);
 
         if (!$role) {
-            return redirect()->route('dashboard.role')->with('error', 'Role not found');
+            return redirect()->route('dashboard.roles')->with('error', 'Role not found');
         }
 
         if ($role->id == Auth::user()->role->id) {
-            return redirect()->route('dashboard.role')->with('error', 'You can\'t delete your own role');
+            return redirect()->route('dashboard.roles')->with('error', 'You can\'t delete your own role');
         }
 
-        return view('pages.account.role.manage', ['mode' => 'delete', 'role' => $role]);
+        return view('pages.account.roles.manage', ['mode' => 'delete', 'role' => $role]);
     }
 
     public function destroy($id) {
@@ -239,7 +239,7 @@ class RoleController extends Controller {
                     'message' => 'Role not found'
                 ], 404);
             }
-            return redirect()->route('dashboard.role')->with('error', 'Role not found');
+            return redirect()->route('dashboard.roles')->with('error', 'Role not found');
         }
 
         if ($role->id == Auth::user()->role->id) {
@@ -249,7 +249,7 @@ class RoleController extends Controller {
                     'message' => 'You can\'t delete your own role'
                 ], 403);
             }
-            return redirect()->route('dashboard.role')->with('error', 'You can\'t delete your own role');
+            return redirect()->route('dashboard.roles')->with('error', 'You can\'t delete your own role');
         }
 
         $role->delete();
@@ -260,7 +260,7 @@ class RoleController extends Controller {
                 'message' => 'Role has been deleted'
             ]);
         }
-        return redirect()->route('dashboard.role')->with('success', 'Role has been deleted');
+        return redirect()->route('dashboard.roles')->with('success', 'Role has been deleted');
     }
 
 }

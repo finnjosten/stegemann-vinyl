@@ -1,3 +1,11 @@
+/**
+ * Block Editor CSS
+ * Description: A dynamic block editor allowing users to add, edit, and arrange content blocks.
+ * version: 1.0
+ * Author: Veloxi - FR Josten
+ * Author URL: https://www.veloxi.nl
+ */
+
 .vlx-block-editor .vlx-block-types { position: relative; padding-bottom: 16px; }
 .vlx-block-editor .vlx-block-types__menu { position: absolute; top: 100%; left: 0; background: var(--bg-clr-light); border-radius: var(--border-radius); padding: 16px; box-shadow: 0 5px 5px rgba(0, 0, 0, 0.3); z-index: 1000; display: flex; gap: 16px; flex-wrap: wrap; max-width: 100%; opacity: 0; pointer-events: none; transition: opacity var(--timing); }
 .vlx-block-editor .vlx-block-types__menu.--active { opacity: 1; pointer-events: all; }

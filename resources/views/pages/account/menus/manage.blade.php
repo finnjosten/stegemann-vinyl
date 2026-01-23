@@ -45,11 +45,11 @@
         </div>
 
         @if($mode == 'delete')
-            @include('components.forms.menu.trash', ['menu' => $menu])
+            @include('components.forms.menus.trash', ['menu' => $menu])
         @elseif($mode == 'edit')
-            @include('components.forms.menu.edit', ['menu' => $menu])
+            @include('components.forms.menus.edit', ['menu' => $menu])
         @elseif($mode == 'add')
-            @include('components.forms.menu.create')
+            @include('components.forms.menus.create')
         @endif
     </x-blocks.form>
 </main>

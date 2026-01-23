@@ -10,6 +10,8 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
 
+use App\Models\User;
+
 class Controller extends BaseController {
     use AuthorizesRequests, ValidatesRequests;
 
@@ -86,12 +88,15 @@ class Controller extends BaseController {
      *                          If false, will return false if the user does not have permission
      * @return bool
      */
-    public function checkPermission(array $permissions, bool $use_response = true): bool|\Illuminate\Http\JsonResponse|\Illuminate\Http\RedirectResponse {
-        if (!Auth::check()) {
-            return $this->deny($use_response);
-        }
+    public function checkPermission(array $permissions, bool $use_response = true, User|null $user = null)/* : bool|\Illuminate\Http\JsonResponse|\Illuminate\Http\RedirectResponse */ {
 
-        $rolePerms = Auth::user()->role->permissions;
+        if (isset($user) && !empty($user)) {
+            $rolePerms = $user->role->permissions;
+        } else {
+            if (!Auth::check()) return $this->deny($use_response);
+
+            $rolePerms = Auth::user()->role->permissions;
+        }
 
         // Check each required permission
         foreach ($permissions as $requiredPerms) {

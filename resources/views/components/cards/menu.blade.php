@@ -1,4 +1,4 @@
-<div class="vlx-card vlx-card--menus js-search-item {{ $menu->editable() ? '' : '--disabled' }}">
+<div class="vlx-card vlx-card--menu js-search-item {{ $menu->editable() ? '' : '--disabled' }}">
     <div class="vlx-card__header">
         <h3 class="js-searchable">{{ $menu->name }}</h3>
     </div>

@@ -6,8 +6,6 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 
-use App\Models\User;
-
 class MenuItem extends Model
 {
     use HasFactory;
@@ -45,9 +43,7 @@ class MenuItem extends Model
 
     public function shouldDisplay()
     {
-        /** @var User|null */
-        $user = Auth::user();
-        if ($this->admin_only && (!$user || !$user->isAdmin())) {
+        if ($this->admin_only && !vlxCheckPermission('menu.admin')) {
             return false;
         }
 
@@ -65,6 +61,8 @@ class MenuItem extends Model
 
         if (!$this->url) {
             $url = $this->page->slug;
+        } else if (str_starts_with($this->url, '#')) {
+            $url = $this->url;
         } else if (!str_starts_with($this->url, 'http')) {
             $url = $this->url;
 

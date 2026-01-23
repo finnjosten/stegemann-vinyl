@@ -4,7 +4,7 @@
         $parent = App\Models\Page::find($parent);
     }
 @endphp
-<div class="vlx-card vlx-card--pages js-search-item">
+<div class="vlx-card vlx-card--page js-search-item">
     <div class="vlx-card__header">
         <h3 class="js-searchable">{{ $page->title }}</h3>
     </div>

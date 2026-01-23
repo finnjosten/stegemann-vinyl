@@ -1,3 +1,11 @@
+/**
+ * Menu Builder
+ * Description: A simpel but powerful menu builder for creating and managing navigation menus.
+ * version: 1.0
+ * Author: Veloxi - FR Josten
+ * Author URL: https://www.veloxi.nl
+ */
+
 let nextId = 1;
 
 function addMenuItem(parentElement = null) {

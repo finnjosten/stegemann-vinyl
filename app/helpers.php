@@ -17,6 +17,12 @@
     use Illuminate\Support\Facades\Storage;
     use App\Models\Media;
 
+    /**
+     * Used in:
+     * - vlxCheckPermission
+     */
+    use App\Models\User;
+
     // Meta data
     /**
      * Set meta data for a page
@@ -373,13 +379,13 @@
          * @param bool $useResponse Whether to throw/return HTTP response or just return bool
          * @return bool|\Illuminate\Http\JsonResponse|\Illuminate\Http\RedirectResponse
          */
-        function vlxCheckPermission($permissions, bool $useResponse = false) {
+        function vlxCheckPermission($permissions, bool $useResponse = false, User|null $user = null){
             $controller = app(\App\Http\Controllers\Controller::class);
 
             // Ensure array
             $permissions = is_array($permissions) ? $permissions : [$permissions];
 
-            return $controller->checkPermission($permissions, $useResponse);
+            return $controller->checkPermission($permissions, $useResponse, $user);
         }
     } else {
         Log::warning('Function vlxCheckPermission already exists in helpers.php');

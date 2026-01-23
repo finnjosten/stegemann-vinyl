@@ -15,7 +15,7 @@ use App\Http\Controllers\ProductController;
 use App\Http\Controllers\OrderController;
 
 Route::get('/redirect/account',     fn() => redirect()->route('dashboard.main'));
-Route::get('/redirect/profile',     fn() => redirect()->route('dashboard.profile'));
+Route::get('/redirect/profile',     fn() => redirect()->route('profile'));
 
 Route::get('/email/verify/{id}/{hash}', [VerifyController::class, 'verify'])->middleware('signed')->name('verification.verify');
 
@@ -146,6 +146,7 @@ Route::group(['middleware' => 'auth'], function () {
 
         // Orders
         Route::get( '/orders',                  [OrderController::class, 'index']   )->name('dashboard.orders');
+        Route::get( '/orders/show/{id}',        [OrderController::class, 'show']    )->name('dashboard.orders.show');  //FE
 
         // Orders form endpoints
         Route::get( '/orders/create',           [OrderController::class, 'create']  )->name('dashboard.orders.create');  //FE

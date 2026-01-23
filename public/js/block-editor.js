@@ -1,3 +1,11 @@
+/**
+ * Block Editor for Pages
+ * Description: A dynamic block editor allowing users to add, edit, and arrange content blocks.
+ * version: 1.0
+ * Author: Veloxi - FR Josten
+ * Author URL: https://www.veloxi.nl
+ */
+
 const blockIgnoreDefaults = ["headerHome", "headerSubpage",]
 
 

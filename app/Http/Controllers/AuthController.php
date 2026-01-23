@@ -10,6 +10,7 @@ use Illuminate\Support\Facades\Password;
 use Illuminate\Support\Facades\Validator;
 
 use App\Models\User;
+use App\Models\Role;
 use Ramsey\Uuid\Uuid as UUID;
 use Illuminate\Validation\Rules\Password as PasswordRule;
 
@@ -30,7 +31,7 @@ class AuthController extends Controller {
             'name' => ['required', 'unique:users', 'regex:/^[a-zA-Z0-9_-]{3,}$/'],
             'email' => ['required', 'email', 'unique:users'],
             'password' => ['required', 'confirmed', PasswordRule::min(8)->letters()->numbers()->symbols()->uncompromised()],
-            'g-recaptcha-response' => 'required|recaptchav3:register',
+            //'g-recaptcha-response' => 'required|recaptchav3:register',
         ], [
             'name.regex' => __('Username does not meet the requirements.'),
             'password.uncompromised' => __('The password is in a data breach. Use a different one.'),
@@ -44,14 +45,21 @@ class AuthController extends Controller {
             return redirect()->back()->with('error', 'UUID generation failed')->withInput();
         }
 
+        $role = Role::where('default', true)->first();
+
+        if (!$role) {
+            return redirect()->back()->with('error', 'Default user role not found. Please contact the administrator.')->withInput();
+        }
+
         // Create the user
         $user = User::create([
-            'name' => strtolower($data['name']),
-            'uuid' => $uuid,
-            'email' => strtolower($data['email']),
+            'name' => $data['name'],
+            'email' => $data['email'],
+            'uuid' => $data['uuid'] ?? UUID::uuid4()->toString(),
             'password' => bcrypt($data['password']),
-            'blocked' => null,
-            'limit' => null,
+            'role_id' => $role->id,
+            'blocked' => false,
+            'verified' => false,
         ]);
 
         event(new Registered($user));

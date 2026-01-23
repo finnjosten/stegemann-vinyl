@@ -54,11 +54,11 @@
         </div>
 
         @if($mode == 'delete')
-            @include('components.forms.page.trash', ['page' => $page])
+            @include('components.forms.pages.trash', ['page' => $page])
         @elseif($mode == 'edit')
-            @include('components.forms.page.edit', ['page' => $page])
+            @include('components.forms.pages.edit', ['page' => $page])
         @elseif($mode == 'add')
-            @include('components.forms.page.create')
+            @include('components.forms.pages.create')
         @endif
     </x-blocks.form>
 </main>

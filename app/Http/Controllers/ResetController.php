@@ -12,23 +12,15 @@ use Illuminate\Http\Request;
 class ResetController extends Controller {
 
     public function request() {
-
-        // Check if the user has permission to view the password reset request page
-        $this->checkGuestPermission('password.request.get');
-
         return view('pages.auth.password-request');
     }
 
     public function requestPost(Request $request) {
-
-        // Check if the user has permission to submit the password reset request
-        $this->checkGuestPermission('password.request.post');
-
         $data = $request->only('email', 'g-recaptcha-response');
 
         $validation = $this->validate( $data, [
             'email' => 'required|email',
-            'g-recaptcha-response' => 'required|recaptchav3:password',
+            //'g-recaptcha-response' => 'required|recaptchav3:password',
         ]);
 
         if ($validation['success'] == false) return $validation['redirect'];
@@ -45,18 +37,10 @@ class ResetController extends Controller {
 
 
     public function reset($token) {
-
-        // Check if the user has permission to view the password reset page
-        $this->checkGuestPermission('password.reset.get');
-
         return view('pages.auth.password-reset', ['token' => $token, 'email' => request()->get('email')]);
     }
 
     public function resetPost(Request $request) {
-
-        // Check if the user has permission to submit the password reset
-        $this->checkGuestPermission('password.reset.post');
-
         $request->validate([
             'token' => 'required',
             'email' => 'required|email',
@@ -67,7 +51,7 @@ class ResetController extends Controller {
             $request->only('email', 'password', 'password_confirmation', 'token'),
             function (User $user, string $password) {
                 $user->forceFill([
-                    'password' => Hash::make($password)
+                    'password' => bcrypt($password)
                 ])->setRememberToken(Str::random(60));
 
                 $user->save();

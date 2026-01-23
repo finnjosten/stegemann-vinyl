@@ -109,7 +109,7 @@ class ContactController extends Controller {
                 'data' => $contact
             ]);
         }
-        return redirect()->route('home')->with('success', 'Message has been sent');
+        return redirect()->route('redirect.home')->with('success', 'Message has been sent');
     }
 
 

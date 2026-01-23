@@ -1,4 +1,4 @@
-<form method="POST" class="vlx-form" action="{{ route("contact.add") }}">
+<form method="POST" class="vlx-form" action="{{ route("pages.contact.add") }}">
     @csrf
 
     <div class="vlx-form__box vlx-form__box--hor">

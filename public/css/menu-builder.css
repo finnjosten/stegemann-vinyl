@@ -1,3 +1,11 @@
+/**
+ * Menu Builder Styling
+ * Description: A simpel but powerful menu builder for creating and managing navigation menus.
+ * version: 1.0
+ * Author: Veloxi - FR Josten
+ * Author URL: https://www.veloxi.nl
+ */
+
 .vlx-menu-builder { }
 .vlx-menu-builder .vlx-menu-item { margin: 8px 0; padding: 16px; border-radius: var(--border-radius); background-color: var(--bg-clr-light); }
 .vlx-menu-builder .vlx-menu-item__header { display: flex; justify-content: space-between; align-items: center; }
