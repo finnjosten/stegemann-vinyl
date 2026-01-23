@@ -22,6 +22,7 @@ class RoleFactory extends Factory
             'name' => $word,
             'slug' => $word,
             'permissions' => serialize([ 'auth.login', 'auth.logout', 'roles.index', 'users.self' ]),
+            'default' => false,
         ];
     }
 }

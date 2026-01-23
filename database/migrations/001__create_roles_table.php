@@ -16,6 +16,7 @@ return new class extends Migration
             $table->string('name');
             $table->string('slug')->unique();
             $table->text('permissions')->nullable();
+            $table->boolean('default')->default(false);
             $table->timestamps();
         });
     }
