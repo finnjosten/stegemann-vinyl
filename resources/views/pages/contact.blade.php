@@ -7,13 +7,22 @@
 
 @endsection
 
+@php
+    $headerBlock = new stdClass();
+    $headerBlock->id = null;
+    $headerBlock->template = "header-subpage";
+    $headerBlock->fields = new stdClass();
+    $headerBlock->fields->text = "<h1>Contact</h1>";
+    $headerBlock->fields->imageUrl = null;
+    $headerBlock->fields->imageAlt = null;
+@endphp
+
 <!-- Page content -->
 @section('content')
 
 <main>
-    <x-blocks.header-subpage>
-        <h1>Contact</h1>
-    </x-blocks.header-subpage>
+    <x-dynamic-component :component="'blocks.' . $headerBlock->template . '.template'" :block="$headerBlock" />
+        
     <x-blocks.form class="wst--medium wsb--medium" container-class="container--x-small">
         @include('components.forms.contact.create')
     </x-blocks.form>
